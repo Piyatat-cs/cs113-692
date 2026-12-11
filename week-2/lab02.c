@@ -1,25 +1,58 @@
 #include <stdio.h>
 #include <stdlib.h>
+#define scanf "You should not use scanf in this exercise"
 
 int main()
-{
-  char level_str[4], year_str[4];
-  int level, year;
+{  int remaining, discount;
+   float total; 
+   char sticker_str[10], price_str[10];
 
-  printf("school level of student: ");
-  fgets(level_str, 4, stdin);
+   fgets(sticker_str, 10, stdin);
+   int sticker = atoi(sticker_str);
 
-  printf("how many of learning: ");
-  fgets(year_str, 4, stdin);
+   fgets(price_str, 10, stdin);
+   float price = atof(price_str);
 
-  level = atoi(level_str);
-  year = atoi(year_str);
+   if (sticker >= 9)
+   {
+     remaining = sticker - 9;
+     discount = 40;
+     total = price - (price * (40.0 / 100));
+   }
+   else if (sticker >= 6)
+   {
+     remaining = sticker - 6;
+     discount = 30;
+     total = price - (price * (30.0 / 100));
+   }
+   else if (sticker >= 3)
+   {
+     remaining = sticker - 3;
+     discount = 20;
+     total = price - (price * (20.0 / 100));
+   }
+   else if (sticker >= 2)
+   {
+     remaining = sticker - 2;
+     discount = 15;
+     total = price - (price * (15.0 / 100));
+   }
+   else if (sticker >= 1)
+   {
+     remaining = sticker - 1;
+     discount = 10;
+     total = price - (price * (10.0 / 100));
+   }
+   else if (sticker == 0)
+   {
+     remaining = sticker;
+     discount = 0;
+     total = price;
+   }
+   
+   printf("You get %d percents discount.\n", discount);
+   printf("Total amount due is %.2f Baht.\n", total);
+   printf("And you have %d stickers left.\n", remaining);
+   return 0;
 
-  if (((level >= 1 && level <= 3) && (year >= 3 && year <= 12)) || ((level >= 4 && level <= 6) && (year != 0 && year <= 12))) {
-     printf("YES");
-  }
-  else {
-     printf("NO");
-  }
-  return 0;
 }
