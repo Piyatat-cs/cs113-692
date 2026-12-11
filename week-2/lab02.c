@@ -1,19 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
+
 int main()
 {
-    char hour_str[4], min_str[4];
-    int hour, min;
+  char level_str[4], year_str[4];
+  int level, year;
 
-    printf("Enter hour: ");
-    fgets(hour_str, 4, stdin);
+  printf("school level of student: ");
+  fgets(level_str, 4, stdin);
 
-    printf("Enter minute: ");
-    fgets(min_str, 4, stdin);
+  printf("how many of learning: ");
+  fgets(year_str, 4, stdin);
 
-    hour = atoi(hour_str);
-    min = atoi(min_str);
+  level = atoi(level_str);
+  year = atoi(year_str);
 
-    printf("Time is %02d:%02d", hour, min);
-    return 0;
+  if (((level >= 1 && level <= 3) && (year >= 3 && year <= 12)) || ((level >= 4 && level <= 6) && (year != 0 && year <= 12))) {
+     printf("YES");
+  }
+  else {
+     printf("NO");
+  }
+  return 0;
 }
