@@ -1,27 +1,53 @@
 #include <stdio.h>
-#include <stdio.h>
-#define scanf "You should not use scanf in this exercise"
+#include <stdlib.h>
 
 int main()
-
 {
-  int ch = getchar();
-  
-  if (ch >= 'a' && ch <= 'z')
-  {
-   printf("lower case\n");
-  }
-  else if (ch >= 'A' && ch <= 'Z')
-  {
-   printf("upper case\n");
-  }
-  else if (ch >= '0' && ch <= '9')
-  {
-   printf("digit\n");
-  }
-  else
-  {
-   printf("others\n");
-  }
-  return 0;
-} 
+  char x_str[5], y_str[5];
+
+  // Enter the x coordinate
+  fgets(x_str, 5, stdin);
+  // Enter the y coordinate
+  fgets(y_str, 5, stdin);
+
+  int x = atoi(x_str);
+  int y = atoi(y_str);
+
+if (x == 0 && y == 0)
+{
+ printf("Center");
+}
+else if (x == 0 && y > 0)
+{
+ printf("North");
+}
+else if (x == 0 && y < 0)
+{
+ printf("South");
+}
+else if (x > 0 && y == 0)
+{
+ printf("East");
+}
+else if (x < 0 && y == 0)
+{
+ printf("West");
+}
+else if (x > 0 && y > 0)
+{
+ printf("North-east");
+}
+else if (x < 0 && y > 0)
+{
+ printf("North-west");
+}
+else if (x > 0 && y < 0)
+{
+ printf("South-east");
+}
+else if (x < 0 && y < 0)
+{
+ printf("South-west");
+}
+   return 0;
+}
