@@ -5,8 +5,8 @@
 int main()
 {
    char income_str[100];
-   double income;
-   double tax;
+   float income;
+   float tax;
 
    fgets(income_str, 100, stdin);
    income = atof(income_str);
@@ -22,13 +22,13 @@ int main()
    }
    else if (income > 300000 && income < 500000)
    {
-      tax =  income * (10.0 / 100);
+      tax =  (300000 * (5.0 / 100)) + ((income - 300000) * (10.0 / 100));
    }
   else if (income >= 500000)
   {
       tax = (300000 * (5.0 / 100)) + ((income - 300000) * (10.0 / 100));
   }
 
-  printf("%.2f", tax);
+  printf("%.2f\n", tax);
   return 0;   
 }
