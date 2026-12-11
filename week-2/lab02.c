@@ -20,11 +20,7 @@ int main()
    {
       tax = income * (5.0 / 100);
    }
-   else if (income > 300000 && income < 500000)
-   {
-      tax =  (300000 * (5.0 / 100)) + ((income - 300000) * (10.0 / 100));
-   }
-  else if (income >= 500000)
+  else 
   {
       tax = (300000 * (5.0 / 100)) + ((income - 300000) * (10.0 / 100));
   }
