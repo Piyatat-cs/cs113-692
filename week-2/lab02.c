@@ -24,4 +24,5 @@ int main()
   {
    printf("others\n");
   }
+  return 0;
 } 
