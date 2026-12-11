@@ -3,28 +3,38 @@
 #define scanf "You should not use scanf in this exercise"
 
 int main()
+
 {
-   char income_str[100];
-   float income;
-   float tax;
+   char side1_str[10], side2_str[10], side3_str[10];
+   int side1, side2, side3;
 
-   fgets(income_str, 100, stdin);
-   income = atof(income_str);
+   fgets(side1_str, 10, stdin);
+   side1 = atoi(side1_str);
 
-   if (income < 0)
+   fgets(side2_str, 10, stdin);
+   side2 = atoi(side2_str);
+
+   fgets(side3_str, 10, stdin);
+   side3 = atoi(side3_str);
+
+   if ((side1 + side2 <= side3 || side1 + side3 <= side2 || side2 + side3 <= side1) ||
+      (side1 <= 0 || side2 <= 0 || side3 <=  0))
    {
-      printf("Error: Salary must be greater or equal to 0\n");
-      return 0;
+      printf("invalid\n");
+      return 0;  
    }
-   else if (income <= 300000)
+   else if (side1 == side2 && side2 == side3 && side3 == side1)
    {
-      tax = income * (5.0 / 100);
+      printf("equilateral\n");   
    }
-  else 
-  {
-      tax = (300000 * (5.0 / 100)) + ((income - 300000) * (10.0 / 100));
-  }
+   else if (side1 == side2 || side2 == side3 || side3 == side1)
+   {
+      printf("isosceles\n");
+   }
+   else
+   {
+      printf("scalene\n");
+   }
 
-  printf("%.2f\n", tax);
-  return 0;   
+   return 0;
 }
