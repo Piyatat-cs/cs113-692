@@ -2,8 +2,8 @@
 
 ## WEEK 1
 -ทบทวนการใข้ git
--Data types ex. int, float, long
--Formatted Output ex. %d, %f
-
+-Data types ex. int, long, char, unsigned
+-การใช้ printf
+-Escape sequences ex. /n , /" , //
 
 ## WEEK 2
