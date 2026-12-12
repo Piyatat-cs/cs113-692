@@ -5,7 +5,7 @@
 - ทบทวนการใข้ git
 - Data types ex. int, long, char, unsigned
 - การใช้ printf
-- Escape sequences ex. \n , \" , \\ 
+- Escape sequences ex. \n , \" , \\\\
 
 ## WEEK 2
 **Input**
